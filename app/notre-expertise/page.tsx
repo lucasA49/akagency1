@@ -92,7 +92,7 @@ export default function NotreExpertisePage() {
       {/* ── Grille ── */}
       <section className="px-4 sm:px-6 pb-8">
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {expertises.map((e, i) => (
+          {expertises.map((e) => (
             <Link
               key={e.href}
               href={e.href}

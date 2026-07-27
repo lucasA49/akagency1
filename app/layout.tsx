@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import VisitTracker from "@/app/components/VisitTracker";
+import CookieConsent from "@/app/components/CookieConsent";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,7 +31,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body className="bg-[#0a0a0a] text-slate-50 min-h-screen">
+        <VisitTracker />
         {children}
+        <CookieConsent />
       </body>
     </html>
   );

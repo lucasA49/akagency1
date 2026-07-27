@@ -263,6 +263,67 @@ section[id] {
   animation: expertiseWordIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ─── Article content (blog) ─── */
+.article-content {
+  color: #cbd5e1;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+[data-theme="light"] .article-content { color: #334155; }
+.article-content h1, .article-content h2, .article-content h3, .article-content h4 {
+  color: #f1f5f9;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+}
+[data-theme="light"] .article-content h1,
+[data-theme="light"] .article-content h2,
+[data-theme="light"] .article-content h3,
+[data-theme="light"] .article-content h4 { color: #0f172a; }
+.article-content h1 { font-size: 1.9rem; }
+.article-content h2 { font-size: 1.55rem; }
+.article-content h3 { font-size: 1.25rem; }
+.article-content p { margin-bottom: 1.3em; }
+.article-content a { color: #60a5fa; text-decoration: underline; text-underline-offset: 3px; }
+.article-content a:hover { color: #93c5fd; }
+.article-content strong { color: #f1f5f9; font-weight: 700; }
+[data-theme="light"] .article-content strong { color: #0f172a; }
+.article-content ul, .article-content ol { margin: 0 0 1.3em 1.4em; }
+.article-content ul { list-style: disc; }
+.article-content ol { list-style: decimal; }
+.article-content li { margin-bottom: 0.4em; }
+.article-content img {
+  width: 100%;
+  border-radius: 1rem;
+  margin: 1.8em 0;
+  border: 1px solid var(--border);
+}
+.article-content blockquote {
+  border-left: 3px solid #60a5fa;
+  padding-left: 1.2em;
+  margin: 1.6em 0;
+  color: #94a3b8;
+  font-style: italic;
+}
+.article-content code {
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.35em;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+.article-content pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.2em;
+  overflow-x: auto;
+  margin: 1.6em 0;
+}
+.article-content pre code { background: none; border: none; padding: 0; }
+.article-content hr { border-color: var(--border); margin: 2.4em 0; }
+
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   *, .reveal, .animate-fade-in-up, .animate-fade-in,

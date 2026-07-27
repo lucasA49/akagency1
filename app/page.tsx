@@ -253,6 +253,7 @@ export default function Home() {
     { label: "Expertises",     href: "/notre-expertise"  },
     { label: "Processus",      href: "#process"          },
     { label: "Réalisations",   href: "#work"             },
+    { label: "Blog",           href: "/blog"             },
     { label: "Contact",        href: "#contact"          },
   ];
 
@@ -889,6 +890,7 @@ export default function Home() {
               { label: "Services",    href: "#services" },
               { label: "Processus",   href: "#process"  },
               { label: "Réalisations",href: "#work"     },
+              { label: "Blog",        href: "/blog"     },
               { label: "Contact",     href: "#contact"  },
             ].map((l) => (
               <a key={l.label} href={l.href} className="hover:text-slate-300 transition-colors duration-200 cursor-pointer">
