@@ -14,6 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = post.seo_title || post.title;
   const description = post.seo_description || post.excerpt;
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const ogImageUrl = post.cover_image
+    ? `${SITE_URL}${post.cover_image}`
+    : `${SITE_URL}/blog/${post.slug}/opengraph-image`;
 
   return {
     title: `${title} — AK Agency`,
@@ -26,13 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: post.created_at,
       modifiedTime: post.updated_at,
-      images: post.cover_image ? [{ url: `${SITE_URL}${post.cover_image}` }] : undefined,
+      images: [{ url: ogImageUrl }],
     },
     twitter: {
-      card: post.cover_image ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: post.cover_image ? [`${SITE_URL}${post.cover_image}`] : undefined,
+      images: [ogImageUrl],
     },
   };
 }

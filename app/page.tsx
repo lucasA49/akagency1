@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import ContactForm from "@/app/components/ContactForm";
 
 /* ─── WaveLink — lien avec vague ondulée au hover (inspiré enjin.fr) ─── */
 function WaveLink({ label, href }: { label: string; href: string }) {
@@ -844,33 +845,47 @@ export default function Home() {
             className="reveal rounded-2xl sm:rounded-3xl p-px"
             style={{ background: "linear-gradient(135deg, rgba(96,165,250,0.5), rgba(167,139,250,0.5))" }}
           >
-            <div className="relative overflow-hidden rounded-[calc(1rem-1px)] sm:rounded-[calc(1.5rem-1px)] px-6 py-10 sm:px-10 sm:py-14 md:px-16 md:py-20 text-center" style={{ background: "var(--surface)" }}>
+            <div className="relative overflow-hidden rounded-[calc(1rem-1px)] sm:rounded-[calc(1.5rem-1px)]" style={{ background: "var(--surface)" }}>
               <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-600 blur-[100px] opacity-10 pointer-events-none" aria-hidden="true" />
               <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-violet-600 blur-[100px] opacity-10 pointer-events-none" aria-hidden="true" />
-              <div className="relative inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-5 text-[11px] font-bold tracking-[0.15em] uppercase" style={{ background: "rgba(96,165,250,0.1)", color: "#60a5fa" }}>
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                Disponibles dans votre région
-              </div>
-              <h2 className="relative text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-5 leading-tight text-slate-100">
-                Un projet ? On se voit{" "}
-                <span className="gradient-text">autour d&apos;un café</span>
-              </h2>
-              <p className="relative text-slate-400 text-base sm:text-lg mb-8 sm:mb-10 max-w-xl mx-auto leading-relaxed">
-                On est basés près de chez vous et on préfère se rencontrer en personne. Un échange simple, sans jargon — juste une conversation sur ce que vous voulez construire.
-              </p>
-              <div className="relative flex flex-col sm:flex-row gap-3 justify-center items-center w-full">
-                <a
-                  href="mailto:lucasaksu@gmail.com"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold px-8 py-4 rounded-xl text-base hover:opacity-85 transition-opacity duration-200 cursor-pointer shadow-[0_0_40px_-8px_rgba(96,165,250,0.5)]"
-                >
-                  Prendre rendez-vous <IconArrow />
-                </a>
-                <a
-                  href="mailto:lucasaksu@gmail.com"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 glass text-slate-400 hover:text-slate-200 font-medium px-6 py-4 rounded-xl transition-colors duration-200 cursor-pointer break-all"
-                >
-                  lucasaksu@gmail.com
-                </a>
+
+              <div className="relative grid md:grid-cols-2">
+                {/* ── Pitch + coordonnées directes ── */}
+                <div className="px-6 py-10 sm:px-10 sm:py-14 md:p-14 flex flex-col justify-center border-b md:border-b-0 md:border-r" style={{ borderColor: "var(--border)" }}>
+                  <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-5 text-[11px] font-bold tracking-[0.15em] uppercase w-fit" style={{ background: "rgba(96,165,250,0.1)", color: "#60a5fa" }}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                    Disponibles dans votre région
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight mb-5 leading-tight text-slate-100">
+                    Un projet ? On se voit{" "}
+                    <span className="gradient-text">autour d&apos;un café</span>
+                  </h2>
+                  <p className="text-slate-400 text-base leading-relaxed mb-8">
+                    On est basés près de chez vous et on préfère se rencontrer en personne. Remplissez le formulaire, on vous répond sous 24h ouvrées.
+                  </p>
+                  <div className="flex flex-col gap-3">
+                    <a
+                      href="mailto:lucasaksu@gmail.com"
+                      className="inline-flex items-center gap-2.5 text-slate-300 hover:text-slate-100 font-medium text-sm transition-colors duration-200 cursor-pointer"
+                    >
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--glass-bg)", border: "1px solid var(--border)" }}>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h16v16H4z" opacity="0" /><path d="m4 6 8 7 8-7" /><rect x="4" y="4" width="16" height="16" rx="2" /></svg>
+                      </span>
+                      lucasaksu@gmail.com
+                    </a>
+                    <div className="inline-flex items-center gap-2.5 text-slate-400 font-medium text-sm">
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--glass-bg)", border: "1px solid var(--border)" }}>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                      </span>
+                      Réponse sous 24h ouvrées
+                    </div>
+                  </div>
+                </div>
+
+                {/* ── Formulaire ── */}
+                <div className="px-6 py-10 sm:px-10 sm:py-14 md:p-14 flex flex-col justify-center">
+                  <ContactForm />
+                </div>
               </div>
             </div>
           </div>
