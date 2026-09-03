@@ -1,15 +1,19 @@
 import "server-only";
-import Database from "better-sqlite3";
+import { DatabaseSync } from "node:sqlite";
 import path from "path";
 import fs from "fs";
 
-const dataDir = path.join(process.cwd(), "data");
+// DATA_DIR lets the SQLite file live outside the deploy folder (e.g. on a
+// host that wipes the app directory on each git deploy). Defaults to ./data.
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(process.cwd(), "data");
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-const db = new Database(path.join(dataDir, "blog.db"));
-db.pragma("journal_mode = WAL");
+const db = new DatabaseSync(path.join(dataDir, "blog.db"));
+db.exec("PRAGMA journal_mode = WAL");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS posts (
