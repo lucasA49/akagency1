@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { OFFERS } from "@/lib/offers";
 import { COMPANY, phoneHref } from "@/lib/company";
-import { hasPublishedPosts } from "@/lib/posts";
-import { CookieSettingsButton } from "@/app/components/CookieConsent";
 import { Arrow, Roll } from "@/app/components/ui";
 import { LogoStacked } from "@/app/components/Logo";
 
@@ -55,7 +53,6 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
                 <li><a href={phoneHref(COMPANY.phone)} className="ulink-hover">{COMPANY.phone}</a></li>
               )}
               <li><Link href="/#contact" className="ulink-hover">Formulaire de contact</Link></li>
-              {hasPublishedPosts() && <li><Link href="/blog" className="ulink-hover">Blog</Link></li>}
             </ul>
           </div>
         </div>
@@ -68,7 +65,6 @@ export default function SiteFooter({ cta = true }: { cta?: boolean }) {
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Informations légales">
             <Link href="/mentions-legales" className="ulink-hover">Mentions légales</Link>
             <Link href="/confidentialite" className="ulink-hover">Confidentialité</Link>
-            <CookieSettingsButton className="ulink-hover uppercase cursor-pointer" />
             <a href="#" className="ulink-hover">Haut de page ↑</a>
           </nav>
         </div>

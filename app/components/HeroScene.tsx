@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { d } from "@/app/components/ui";
+import { cssVars, d } from "@/app/components/ui";
+
+/* Tranches du contour du téléphone, de l'avant vers l'arrière : l'arête polie
+   qui accroche la lumière, le titane brossé, puis l'arrière plus sombre. */
+const PHONE_EDGE = ["#b3b9c2", "#7a818c", "#5f6570", "#565c66", "#50565f", "#4b5059", "#464b53", "#40454c", "#393d44", "#2a2d33"];
 
 /* Maquette 3D du hero : le site d'un client (ordinateur + mobile), aux
    couleurs de l'agence, qui se construit, apparaît dans une recherche et
@@ -110,18 +114,32 @@ export default function HeroScene() {
             </div>
           </div>
 
-          {/* ── Mobile ── */}
+          {/* ── Mobile : un iPhone en volume (tranche en titane, verre, Dynamic Island) ── */}
           <div className="scene-layer layer-phone">
             <div className="scene-in" style={d(650)}>
+              <div className="m-phone-shadow" />
               <div className="scene-float float-b">
                 <div className="m-phone">
-                  <div className="m-screen">
-                    <div className="m-status"><span>9:41</span><i /></div>
-                    <div className="m-pnav"><span className="m-logo">Votre entreprise<em>.</em></span><span className="m-burger" /></div>
-                    <div className="m-photo"><i /><i /></div>
-                    <span className="m-title">Votre savoir-faire, enfin visible <em>en ligne.</em></span>
-                    <span className="m-lines"><i /><i /></span>
-                    <span className="m-btn m-btn-block">Demander un devis</span>
+                  {PHONE_EDGE.map((color, i) => (
+                    <i
+                      key={color + i}
+                      className={`m-phone-slice${i >= 3 && i <= 6 ? " has-btn" : ""}${i === PHONE_EDGE.length - 1 ? " m-phone-back" : ""}`}
+                      style={cssVars({ "--i": i + 1, "--c": color })}
+                    />
+                  ))}
+                  <div className="m-phone-front">
+                    <div className="m-bezel">
+                      <div className="m-screen">
+                        <div className="m-status"><span>9:41</span><i className="m-island" /><StatusIcons /></div>
+                        <div className="m-pnav"><span className="m-logo">Votre entreprise<em>.</em></span><span className="m-burger" /></div>
+                        <div className="m-photo"><i /><i /></div>
+                        <span className="m-title">Votre savoir-faire, enfin visible <em>en ligne.</em></span>
+                        <span className="m-lines"><i /><i /></span>
+                        <span className="m-btn m-btn-block">Demander un devis</span>
+                        <span className="m-safari"><LockIcon />votre-entreprise.fr</span>
+                        <i className="m-home" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -170,6 +188,23 @@ function LockIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
       <rect x="5" y="11" width="14" height="10" rx="2" />
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+/* Barre d'état de l'iPhone : réseau, Wi-Fi, batterie */
+function StatusIcons() {
+  return (
+    <svg className="m-status-icons" viewBox="0 0 66 12" fill="currentColor">
+      <rect x="0" y="7.6" width="3" height="3.9" rx="0.9" />
+      <rect x="4.6" y="5.4" width="3" height="6.1" rx="0.9" />
+      <rect x="9.2" y="3" width="3" height="8.5" rx="0.9" />
+      <rect x="13.8" y="0.6" width="3" height="10.9" rx="0.9" />
+      <path d="M22.6 4.7a9.2 9.2 0 0 1 13 0M25.3 7.4a5.4 5.4 0 0 1 7.6 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M29.1 11.4 27.2 9.5a2.7 2.7 0 0 1 3.8 0Z" />
+      <rect x="40.5" y="0.9" width="21.5" height="10.4" rx="3.2" fill="none" stroke="currentColor" strokeOpacity="0.4" />
+      <rect x="42.4" y="2.8" width="17.7" height="6.6" rx="1.6" />
+      <path d="M63.4 4.4v3.4a1.9 1.9 0 0 0 0-3.4Z" fillOpacity="0.4" />
     </svg>
   );
 }

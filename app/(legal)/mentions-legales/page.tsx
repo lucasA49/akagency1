@@ -41,8 +41,8 @@ export default function MentionsLegales() {
 
       <h2>Données personnelles</h2>
       <p>
-        Les informations envoyées via le formulaire de contact et les statistiques de visite sont traitées
-        comme expliqué dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+        Les informations envoyées via le formulaire de contact sont traitées comme expliqué dans la{" "}
+        <Link href="/confidentialite">politique de confidentialité</Link>.
       </p>
     </LegalPage>
   );

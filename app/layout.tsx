@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
-import VisitTracker from "@/app/components/VisitTracker";
-import CookieConsent from "@/app/components/CookieConsent";
 import Motion from "@/app/components/Motion";
 import { SITE_URL } from "@/lib/constants";
 import { AGENCY_LABEL, COMPANY } from "@/lib/company";
@@ -25,7 +23,7 @@ export const viewport: Viewport = {
 
 /* Exécuté pendant l'analyse du HTML, avant le premier affichage
    (cf. node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md) :
-  elief  la classe "js" permet aux animations d'apparition de masquer le contenu
+   la classe "js" permet aux animations d'apparition de masquer le contenu
    seulement si le script qui le révèle va tourner. */
 const BEFORE_PAINT = `document.documentElement.classList.add("js")`;
 
@@ -44,10 +42,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
       </head>
       <body className="min-h-screen">
-        <VisitTracker />
         <Motion />
         {children}
-        <CookieConsent />
       </body>
     </html>
   );
