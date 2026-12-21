@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import Steps from "@/app/components/Steps";
 import { Arrow, ArrowUpRight, Check, Lines, Roll, d } from "@/app/components/ui";
 import { OFFERS, type Offer } from "@/lib/offers";

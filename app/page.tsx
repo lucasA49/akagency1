@@ -1,16 +1,14 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/app/components/Link";
 import ContactForm from "@/app/components/ContactForm";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import HeroScene from "@/app/components/HeroScene";
 import Steps from "@/app/components/Steps";
 import {
-  Arrow, ArrowUpRight, Check, Lines, Roll, d,
+  Arrow, Check, Lines, Roll, d,
   IconBag, IconCalendar, IconChart, IconFile, IconKey, IconMonitor, IconUser,
 } from "@/app/components/ui";
 import { OFFERS } from "@/lib/offers";
-import { PROJECTS } from "@/lib/projects";
 import { AGENCY_LABEL, COMPANY, phoneHref } from "@/lib/company";
 import { SITE_URL } from "@/lib/constants";
 
@@ -132,13 +130,13 @@ export default function Home() {
                 {where ? ` de ${where}` : " de la région"}. Un seul interlocuteur, un devis clair.
               </p>
               <div className="hero-fade grid gap-3 sm:flex sm:flex-wrap" style={d(520)}>
-                <Link href="#contact" className="btn btn-accent">
+                <a href="#contact" className="btn btn-accent">
                   <Roll>Demander un devis</Roll>
                   <Arrow />
-                </Link>
-                <Link href="#offres" className="btn btn-line">
+                </a>
+                <a href="#offres" className="btn btn-line">
                   <Roll>Voir les offres</Roll>
-                </Link>
+                </a>
               </div>
             </div>
             </div>
@@ -204,9 +202,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {PROJECTS.length > 0 && <Projects />}
-        {COMPANY.founder.name && <About />}
 
         {/* ══ Méthode ══ */}
         <section id="methode" className="theme-white py-20 md:py-32">
@@ -312,88 +307,5 @@ function SectionHead({ label, title, intro }: { label: string; title: string[]; 
       </div>
       <p className="lead muted max-w-md" data-reveal style={d(150)}>{intro}</p>
     </div>
-  );
-}
-
-/* ══ Réalisations : visible dès qu'un projet est ajouté dans lib/projects.ts ══ */
-function Projects() {
-  const where = COMPANY.area || COMPANY.city;
-  return (
-    <section id="realisations" className="theme-light pb-20 md:pb-32">
-      <div className="wrap">
-        <div className="pt-16 md:pt-20 border-t hairline">
-          <SectionHead
-            label="Réalisations"
-            title={["Ils nous ont", "fait confiance"]}
-            intro={`Quelques sites créés pour des entreprises ${where ? `de ${where}` : "de la région"}.`}
-          />
-        </div>
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {PROJECTS.map((p, i) => (
-            <article key={p.name} className="project" data-reveal style={d((i % 2) * 120)}>
-              <div className="project-shot">
-                <div className="project-bar" aria-hidden="true">
-                  <span className="m-dots"><i /><i /><i /></span>
-                </div>
-                <div className="project-img">
-                  <Image src={p.image} alt={`Site internet de ${p.name}`} fill sizes="(min-width: 768px) 45vw, 100vw" />
-                </div>
-              </div>
-              <div className="mt-6 flex items-start justify-between gap-6">
-                <div>
-                  <h3 className="display-s">{p.name}</h3>
-                  <p className="muted text-sm mt-2">
-                    {p.sector}{p.city ? ` · ${p.city}` : ""} · {p.offer}
-                  </p>
-                </div>
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="row-arrow grid place-items-center w-12 h-12 shrink-0 rounded-full border hairline"
-                    aria-label={`Voir le site de ${p.name} (nouvel onglet)`}
-                  >
-                    <ArrowUpRight />
-                  </a>
-                )}
-              </div>
-              <p className="muted mt-4 max-w-lg leading-relaxed">{p.summary}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ══ Qui sommes-nous : visible dès que COMPANY.founder.name est rempli ══ */
-function About() {
-  const { founder } = COMPANY;
-  const where = COMPANY.area || COMPANY.city;
-  return (
-    <section id="agence" className="theme-white py-20 md:py-32">
-      <div className={`wrap grid gap-12 lg:gap-24 lg:items-center ${founder.photo ? "lg:grid-cols-[0.8fr_1.2fr]" : ""}`}>
-        {founder.photo && (
-          <div className="about-photo" data-reveal>
-            <Image src={founder.photo} alt={founder.name} fill sizes="(min-width: 1024px) 35vw, 100vw" />
-          </div>
-        )}
-        <div>
-          <p className="eyebrow mb-5">Qui sommes-nous</p>
-          <h2 className="display-l" data-reveal="lines">
-            <Lines lines={["Un interlocuteur,", "du devis à la", <span key="c" className="accent">mise en ligne.</span>]} />
-          </h2>
-          <p className="lead mt-8 max-w-2xl" data-reveal style={d(150)}>{founder.bio}</p>
-          <div className="mt-10 pt-6 border-t hairline max-w-2xl flex flex-wrap items-end justify-between gap-6" data-reveal style={d(250)}>
-            <div>
-              <p className="display-s">{founder.name}</p>
-              {founder.role && <p className="muted mt-2">{founder.role}</p>}
-            </div>
-            {where && <p className="label">{where}</p>}
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

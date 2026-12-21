@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { OFFERS } from "@/lib/offers";
 import { COMPANY, phoneHref } from "@/lib/company";
 import { Arrow, Roll } from "@/app/components/ui";

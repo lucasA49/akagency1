@@ -22,5 +22,4 @@ npm run build && npm start   # version de production
 
 - `lib/company.ts` : nom, ville, téléphone, mentions légales
 - `lib/offers.ts` : les trois offres
-- `lib/projects.ts` : les réalisations (la section apparaît dès qu'un projet est ajouté)
 - `app/page.tsx` : la page d'accueil

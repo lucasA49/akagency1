@@ -18,16 +18,6 @@ export const COMPANY = {
   /* Téléphone au format affiché, ex. "06 12 34 56 78". */
   phone: "",
 
-  /* La personne derrière l'agence : une photo et un prénom rassurent
-     bien plus qu'un logo. La section « Qui sommes-nous » apparaît
-     sur l'accueil dès que le nom est rempli. */
-  founder: {
-    name: "",   // ex. "Prénom Nom"
-    role: "",   // ex. "Fondateur, développeur web"
-    photo: "",  // ex. "/equipe/portrait.jpg" (fichier placé dans public/equipe/)
-    bio: "",    // 2 ou 3 phrases : parcours, pourquoi l'agence, votre façon de travailler
-  },
-
   /* Mentions légales (loi pour la confiance dans l'économie numérique, art. 6). */
   legal: {
     owner: "",      // Nom et prénom (entrepreneur individuel) ou raison sociale

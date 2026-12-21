@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import SceneTilt from "@/app/components/SceneTilt";
 import { cssVars, d } from "@/app/components/ui";
 
 /* Tranches du contour du téléphone, de l'avant vers l'arrière : l'arête polie
@@ -9,67 +7,12 @@ const PHONE_EDGE = ["#b3b9c2", "#7a818c", "#5f6570", "#565c66", "#50565f", "#4b5
 
 /* Maquette 3D du hero : le site d'un client (ordinateur + mobile), aux
    couleurs de l'agence, qui se construit, apparaît dans une recherche et
-   reçoit une demande de devis. Tout est en HTML/CSS (texte net, léger) ;
-   ce composant ne fait qu'incliner la scène selon la souris et le
-   défilement. Décoratif. */
+   reçoit une demande de devis. Tout est en HTML/CSS (texte net, léger) et
+   rendu côté serveur ; seul SceneTilt (l'inclinaison à la souris) tourne
+   dans le navigateur. Décoratif. */
 export default function HeroScene() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scene = ref.current;
-    const rig = scene?.querySelector<HTMLElement>(".scene-rig");
-    const hero = scene?.closest<HTMLElement>(".hero");
-    if (!scene || !rig || !hero) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let x = 0;
-    let y = 0;
-    let frame = 0;
-    let visible = true;
-
-    const tick = () => {
-      frame = 0;
-      x += (targetX - x) * 0.07;
-      y += (targetY - y) * 0.07;
-      rig.style.setProperty("--tx", x.toFixed(4));
-      rig.style.setProperty("--ty", y.toFixed(4));
-      const progress = Math.min(Math.max(window.scrollY / hero.offsetHeight, 0), 1);
-      rig.style.setProperty("--sp", progress.toFixed(4));
-      if (Math.abs(targetX - x) > 0.001 || Math.abs(targetY - y) > 0.001) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-    const request = () => {
-      if (visible && !frame) frame = requestAnimationFrame(tick);
-    };
-
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-      request();
-    };
-
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      request();
-    });
-    io.observe(scene);
-    window.addEventListener("pointermove", onPointer, { passive: true });
-    window.addEventListener("scroll", request, { passive: true });
-
-    return () => {
-      io.disconnect();
-      window.removeEventListener("pointermove", onPointer);
-      window.removeEventListener("scroll", request);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <div ref={ref} className="scene" aria-hidden="true" data-nosnippet>
+    <SceneTilt>
       <div className="scene-stage">
         <div className="scene-glow" />
         <div className="scene-rig">
@@ -179,7 +122,7 @@ export default function HeroScene() {
           </div>
         </div>
       </div>
-    </div>
+    </SceneTilt>
   );
 }
 

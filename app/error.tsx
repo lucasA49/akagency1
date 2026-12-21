@@ -1,7 +1,7 @@
 "use client"; // Les error boundaries sont forcément des composants client
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import Logo from "@/app/components/Logo";
 
 export default function Error({

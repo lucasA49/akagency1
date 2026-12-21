@@ -549,15 +549,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .chip:hover { border-color: var(--ink); }
   input:checked + .chip { background: var(--accent); border-color: var(--accent); color: #fff; }
   input:focus-visible + .chip { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* ─── Réalisations & équipe ─── */
-  .project-shot { position: relative; overflow: hidden; border-radius: 1.25rem; background: #e9edf4; box-shadow: 0 0 0 1px var(--line-light), 0 30px 60px -30px rgba(13, 15, 20, 0.3); }
-  .project-bar { display: flex; align-items: center; height: 2.2rem; padding-inline: 1rem; }
-  .project-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
-  .project-img img { object-fit: cover; object-position: top; transition: transform 1.2s var(--ease-out); }
-  .project:hover .project-img img { transform: scale(1.03); }
-  .about-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.5rem; background: #e9edf4; }
-  .about-photo img { object-fit: cover; }
 }
 
 /* ═══ Révélations au défilement (seulement si le JS tourne) ═══ */

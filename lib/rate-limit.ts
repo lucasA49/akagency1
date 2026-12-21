@@ -39,7 +39,3 @@ export function recordFailedAttempt(key: string): void {
     entry.lockedUntil = now + WINDOW_MS;
   }
 }
-
-export function clearAttempts(key: string): void {
-  attempts.delete(key);
-}
