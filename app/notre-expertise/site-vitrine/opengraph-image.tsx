@@ -8,10 +8,8 @@ export const contentType = "image/png";
 export default async function Image() {
   return new ImageResponse(
     ogImage({
-      eyebrow: "Notre Expertise",
+      eyebrow: "Nos offres",
       title: "Site Vitrine",
-      accent: "#34d399",
-      accent2: "#6ee7b7",
     }),
     { ...OG_SIZE, fonts: await ogFonts() },
   );

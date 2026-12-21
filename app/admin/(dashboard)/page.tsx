@@ -76,7 +76,7 @@ export default async function AdminDashboardPage({
                   key={p}
                   href={`/admin?period=${p}`}
                   className={`text-xs font-semibold px-2.5 py-1 rounded-md transition-colors duration-200 cursor-pointer ${
-                    p === period ? "bg-gradient-to-r from-blue-500 to-violet-500 text-white" : "text-slate-400 hover:text-slate-200"
+                    p === period ? "btn-primary" : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
                   {PERIOD_LABELS[p]}
@@ -91,7 +91,7 @@ export default async function AdminDashboardPage({
               {stats.buckets.map((b) => (
                 <div key={b.label} className="flex-1 flex flex-col items-center justify-end gap-1.5 group">
                   <div
-                    className="w-full rounded-t-md bg-gradient-to-t from-blue-500 to-violet-500 opacity-80 group-hover:opacity-100 transition-opacity duration-200"
+                    className="w-full rounded-t-md bg-[var(--accent)] opacity-80 group-hover:opacity-100 transition-opacity duration-200"
                     style={{ height: `${Math.max(4, (b.pageviews / maxPageviews) * 100)}%` }}
                     title={`${b.label} : ${b.pageviews} vue${b.pageviews > 1 ? "s" : ""}, ${b.visitors} visiteur${b.visitors > 1 ? "s" : ""} unique${b.visitors > 1 ? "s" : ""}`}
                   />
@@ -113,7 +113,7 @@ export default async function AdminDashboardPage({
                   <span className="text-xs text-slate-400 w-24 shrink-0 truncate">{countryName(c.country)}</span>
                   <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "var(--glass-bg)" }}>
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                      className="h-full rounded-full btn-primary"
                       style={{ width: `${(c.count / maxCountry) * 100}%` }}
                     />
                   </div>
@@ -133,7 +133,7 @@ export default async function AdminDashboardPage({
         <h2 className="text-lg font-bold text-slate-100">Articles</h2>
         <Link
           href="/admin/posts/new"
-          className="text-sm font-semibold bg-gradient-to-r from-blue-500 to-violet-500 text-white px-4 py-2 rounded-xl hover:opacity-85 transition-opacity duration-200 cursor-pointer"
+          className="text-sm font-semibold btn-primary px-4 py-2 rounded-xl cursor-pointer"
         >
           + Nouvel article
         </Link>
@@ -144,7 +144,7 @@ export default async function AdminDashboardPage({
           <p className="text-slate-400 mb-4">Aucun article pour le moment.</p>
           <Link
             href="/admin/posts/new"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold px-5 py-2.5 rounded-xl text-sm hover:opacity-85 transition-opacity duration-200 cursor-pointer"
+            className="inline-flex items-center gap-2 btn-primary font-semibold px-5 py-2.5 rounded-xl text-sm cursor-pointer"
           >
             Écrire mon premier article
           </Link>

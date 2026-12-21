@@ -118,6 +118,8 @@ export async function savePostAction(
   revalidatePath("/admin");
   revalidatePath("/blog");
   revalidatePath(`/blog/${slug}`);
+  // Le lien « Blog » du menu dépend des articles publiés : on régénère tout le site.
+  revalidatePath("/", "layout");
 
   redirect(`/admin/posts/${postId}`);
 }
@@ -130,6 +132,7 @@ export async function deletePostAction(formData: FormData) {
     deletePost(id);
     revalidatePath("/admin");
     revalidatePath("/blog");
+    revalidatePath("/", "layout");
   }
   redirect("/admin");
 }

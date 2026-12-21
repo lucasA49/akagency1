@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Arrow, Roll } from "@/app/components/ui";
 
-const inputStyle = { background: "var(--glass-bg)", border: "1px solid var(--border)" } as const;
+const PROJECT_TYPES = ["Site vitrine", "Boutique en ligne", "Référencement", "Je ne sais pas encore"];
+
 const inputClass =
-  "w-full rounded-xl px-4 py-3 text-sm text-slate-100 outline-none transition-colors duration-200 focus:border-blue-400 placeholder:text-slate-600";
-const labelClass = "block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide";
+  "w-full rounded-xl border border-[var(--line-light)] bg-[var(--paper)] px-4 py-3.5 text-[15px] text-[var(--ink)] outline-none transition-colors duration-200 placeholder:text-[var(--subtle)] hover:border-[rgba(13,15,20,0.3)] focus:border-[var(--ink)] focus:bg-white";
+const labelClass = "block text-sm font-medium text-[var(--ink)] mb-2";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -15,16 +17,26 @@ export default function ContactForm() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
     setError(null);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+    const type = String(formData.get("type") ?? "");
+    const description = String(formData.get("message") ?? "").trim();
+
+    if (description.length < 10) {
+      setError("Votre message est trop court — dites-nous en un peu plus.");
+      setStatus("error");
+      return;
+    }
+
+    setStatus("submitting");
     const payload = {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       phone: String(formData.get("phone") ?? ""),
-      message: String(formData.get("message") ?? ""),
+      // Le type de projet est ajouté en tête du message : l'API et l'email restent inchangés.
+      message: type ? `Type de projet : ${type}\n\n${description}` : description,
       company: String(formData.get("company") ?? ""), // honeypot
     };
 
@@ -52,24 +64,17 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center text-center h-full py-10 px-4">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center mb-5"
-          style={{ background: "rgba(52,211,153,0.12)" }}
-        >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <div className="flex flex-col items-start justify-center h-full min-h-[22rem] py-6">
+        <div className="w-14 h-14 rounded-full grid place-items-center mb-6 bg-[var(--accent)] text-white">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="text-lg font-bold text-slate-100 mb-2">Message envoyé</h3>
-        <p className="text-slate-400 text-sm max-w-xs leading-relaxed mb-6">
-          Merci ! On revient vers vous sous 24h ouvrées.
+        <h3 className="display-s mb-3">Message envoyé.</h3>
+        <p className="muted max-w-sm leading-relaxed mb-8">
+          Merci&nbsp;! On revient vers vous sous 24h ouvrées.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200 cursor-pointer"
-        >
+        <button type="button" onClick={() => setStatus("idle")} className="ulink text-sm font-medium cursor-pointer">
           Envoyer un autre message
         </button>
       </div>
@@ -77,8 +82,8 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left" noValidate>
-      {/* Honeypot — hidden from real visitors, catches basic bots */}
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left" noValidate>
+      {/* Honeypot — invisible pour les visiteurs, piège les robots simples */}
       <div
         style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap" }}
         aria-hidden="true"
@@ -87,60 +92,80 @@ export default function ContactForm() {
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <fieldset>
+        <legend className={labelClass}>
+          Votre projet concerne <span className="font-normal text-[var(--subtle)]">(optionnel)</span>
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {PROJECT_TYPES.map((t) => (
+            <label key={t}>
+              <input type="radio" name="type" value={t} className="sr-only" />
+              <span className="chip">{t}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className={labelClass}>Nom</label>
-          <input id="name" name="name" type="text" required maxLength={100} placeholder="Jean Dupont" className={inputClass} style={inputStyle} />
+          <input id="name" name="name" type="text" required maxLength={100} autoComplete="name" placeholder="Jean Dupont" className={inputClass} />
         </div>
         <div>
           <label htmlFor="email" className={labelClass}>Email</label>
-          <input id="email" name="email" type="email" required maxLength={254} placeholder="jean@entreprise.com" className={inputClass} style={inputStyle} />
+          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="jean@entreprise.com" className={inputClass} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="phone" className={labelClass}>Téléphone <span className="normal-case text-slate-600 font-normal">(optionnel)</span></label>
-        <input id="phone" name="phone" type="tel" maxLength={30} placeholder="06 12 34 56 78" className={inputClass} style={inputStyle} />
+        <label htmlFor="phone" className={labelClass}>
+          Téléphone <span className="font-normal text-[var(--subtle)]">(optionnel)</span>
+        </label>
+        <input id="phone" name="phone" type="tel" maxLength={30} autoComplete="tel" placeholder="06 12 34 56 78" className={inputClass} />
       </div>
 
       <div>
-        <label htmlFor="message" className={labelClass}>Votre projet</label>
+        <label htmlFor="message" className={labelClass}>Votre projet en quelques lignes</label>
         <textarea
           id="message"
           name="message"
           required
           minLength={10}
-          maxLength={5000}
-          rows={5}
-          placeholder="Décrivez-nous votre projet en quelques lignes..."
+          maxLength={4800}
+          rows={4}
+          placeholder="Ex. : je suis plombier et je voudrais un site pour présenter mes services et recevoir des demandes de devis."
           className={`${inputClass} resize-none`}
-          style={inputStyle}
         />
       </div>
 
       {status === "error" && error && (
-        <p className="text-sm text-red-400" role="alert">{error}</p>
+        <p className="text-sm font-medium text-[#c2410c]" role="alert">{error}</p>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-1 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold px-6 py-3.5 rounded-xl text-sm hover:opacity-85 transition-opacity duration-200 disabled:opacity-50 cursor-pointer shadow-[0_0_40px_-8px_rgba(96,165,250,0.5)]"
+        className="btn btn-accent w-full mt-1 disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>
-            <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+            <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
               <path d="M12 2 A10 10 0 0 1 22 12" />
             </svg>
-            Envoi en cours...
+            Envoi en cours…
           </>
         ) : (
-          "Envoyer le message"
+          <>
+            <Roll>Envoyer ma demande</Roll>
+            <Arrow />
+          </>
         )}
       </button>
 
-      <p className="text-[11px] text-slate-600 text-center leading-relaxed">
-        En envoyant ce formulaire, vous acceptez d&apos;être recontacté par AK Agency au sujet de votre demande.
+      <p className="text-xs text-[var(--muted-light)] leading-relaxed">
+        Vos informations servent uniquement à répondre à votre demande : elles ne sont ni revendues ni utilisées
+        pour de la publicité.{" "}
+        <a href="/confidentialite" className="ulink">Politique de confidentialité</a>
       </p>
     </form>
   );

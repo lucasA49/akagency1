@@ -288,7 +288,7 @@ export default function PostForm({ post }: { post?: Post }) {
         <button
           type="submit"
           disabled={pending}
-          className="bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold px-8 py-3 rounded-xl text-sm hover:opacity-85 transition-opacity duration-200 disabled:opacity-50 cursor-pointer"
+          className="btn-primary font-semibold px-8 py-3 rounded-xl text-sm disabled:opacity-50 cursor-pointer"
         >
           {pending ? "Enregistrement..." : "Enregistrer"}
         </button>

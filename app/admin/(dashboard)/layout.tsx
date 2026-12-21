@@ -21,7 +21,7 @@ export default async function AdminDashboardLayout({
           <div className="flex items-center gap-2">
             <Link
               href="/admin/posts/new"
-              className="text-sm font-semibold bg-gradient-to-r from-blue-500 to-violet-500 text-white px-4 py-2 rounded-xl hover:opacity-85 transition-opacity duration-200 cursor-pointer"
+              className="text-sm font-semibold btn-primary px-4 py-2 rounded-xl cursor-pointer"
             >
               + Nouvel article
             </Link>

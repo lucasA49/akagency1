@@ -63,6 +63,11 @@ export function getPublishedPosts(): Post[] {
     .all() as Post[];
 }
 
+/** Sert à masquer le lien « Blog » tant qu'aucun article n'est publié. */
+export function hasPublishedPosts(): boolean {
+  return db.prepare("SELECT 1 FROM posts WHERE published = 1 LIMIT 1").get() !== undefined;
+}
+
 export function getPostBySlug(slug: string): Post | undefined {
   return db.prepare("SELECT * FROM posts WHERE slug = ?").get(slug) as Post | undefined;
 }

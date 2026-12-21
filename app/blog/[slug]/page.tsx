@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/lib/posts";
 import { renderMarkdown } from "@/lib/markdown";
 import { SITE_URL } from "@/lib/constants";
+import ScrollProgress from "@/app/components/ScrollProgress";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -65,46 +66,41 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="bg-dot-grid">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      <header className="px-4 sm:px-6 pt-16 pb-10">
-        <div className="max-w-2xl mx-auto text-center">
-          <span className="text-xs text-slate-600">
-            {new Date(post.created_at).toLocaleDateString("fr-FR", {
-              day: "numeric", month: "long", year: "numeric",
-            })}
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-100 leading-tight mt-3">
-            {post.title}
-          </h1>
-          {post.excerpt && (
-            <p className="text-slate-400 text-lg leading-relaxed mt-5">{post.excerpt}</p>
-          )}
-        </div>
-      </header>
-
-      {post.cover_image && (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={post.cover_image}
-            alt={post.title}
-            className="w-full rounded-2xl object-cover max-h-[480px]"
-            style={{ border: "1px solid var(--border)" }}
-          />
-        </div>
-      )}
-
-      <div className="px-4 sm:px-6 pb-24">
-        <div
-          className="article-content max-w-2xl mx-auto"
-          dangerouslySetInnerHTML={{ __html: html }}
+    <ScrollProgress start={0} end={1}>
+      <div className="read-progress" aria-hidden="true" />
+      <article className="theme-light">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </div>
-    </article>
+
+        <header className="wrap pt-12 md:pt-20 pb-10 md:pb-14">
+          <div className="max-w-3xl mx-auto">
+            <span className="label">
+              {new Date(post.created_at).toLocaleDateString("fr-FR", {
+                day: "numeric", month: "long", year: "numeric",
+              })}
+            </span>
+            <h1 className="display-m mt-5">{post.title}</h1>
+            {post.excerpt && <p className="lead muted mt-6">{post.excerpt}</p>}
+          </div>
+        </header>
+
+        {post.cover_image && (
+          <div className="wrap mb-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.cover_image}
+              alt={post.title}
+              className="w-full max-w-5xl mx-auto rounded-[1.5rem] object-cover max-h-[520px]"
+            />
+          </div>
+        )}
+
+        <div className="wrap pb-24 md:pb-32">
+          <div className="article-content max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
+      </article>
+    </ScrollProgress>
   );
 }

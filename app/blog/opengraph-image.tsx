@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default async function Image() {
   return new ImageResponse(
-    ogImage({ eyebrow: "Blog", title: "Conseils, stratégies & actualités" }),
+    ogImage({ eyebrow: "Blog", title: "Conseils pour votre site internet" }),
     { ...OG_SIZE, fonts: await ogFonts() },
   );
 }

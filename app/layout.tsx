@@ -1,26 +1,33 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Montserrat } from "next/font/google";
 import VisitTracker from "@/app/components/VisitTracker";
 import CookieConsent from "@/app/components/CookieConsent";
+import Motion from "@/app/components/Motion";
 import { SITE_URL } from "@/lib/constants";
+import { AGENCY_LABEL, COMPANY } from "@/lib/company";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+/* La typo de la marque AK Agency (logo, affiches) : Montserrat, toutes graisses */
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "AK Agency — Digital Experiences That Convert",
-  description:
-    "We design and build premium web experiences for ambitious brands. Web design, development, and brand identity.",
+  title: `AK Agency — Création de sites internet${COMPANY.city ? ` à ${COMPANY.city}` : ""}`,
+  description: `${AGENCY_LABEL} : site vitrine, boutique en ligne et référencement Google. Devis gratuit sous 24h.`,
 };
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+/* Exécuté pendant l'analyse du HTML, avant le premier affichage
+   (cf. node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md) :
+  elief  la classe "js" permet aux animations d'apparition de masquer le contenu
+   seulement si le script qui le révèle va tourner. */
+const BEFORE_PAINT = `document.documentElement.classList.add("js")`;
 
 export default function RootLayout({
   children,
@@ -30,10 +37,15 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${montserrat.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-[#0a0a0a] text-slate-50 min-h-screen">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
+      </head>
+      <body className="min-h-screen">
         <VisitTracker />
+        <Motion />
         {children}
         <CookieConsent />
       </body>

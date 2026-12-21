@@ -1,11 +1,17 @@
 import type { ReactElement } from "react";
+import { AK_PATHS } from "@/app/components/Logo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+/* Couleurs de la marque AK Agency */
+const INK = "#0d0f14";
+const BLUE = "#006cff";
+const MUTED = "#5b6271";
 
 async function fetchFontWeight(weight: number): Promise<ArrayBuffer | null> {
   try {
     const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Geist:wght@${weight}`,
+      `https://fonts.googleapis.com/css2?family=Montserrat:wght@${weight}`,
       { headers: { "User-Agent": "Mozilla/5.0" } },
     ).then((res) => res.text());
     const match = css.match(/src: url\(([^)]+)\) format\('(?:opentype|truetype)'\)/);
@@ -18,122 +24,48 @@ async function fetchFontWeight(weight: number): Promise<ArrayBuffer | null> {
 }
 
 export async function ogFonts() {
-  const [regular, bold] = await Promise.all([fetchFontWeight(500), fetchFontWeight(700)]);
-  const fonts: { name: string; data: ArrayBuffer; weight: 400 | 700; style: "normal" }[] = [];
-  if (regular) fonts.push({ name: "Geist", data: regular, weight: 400, style: "normal" });
-  if (bold) fonts.push({ name: "Geist", data: bold, weight: 700, style: "normal" });
-  return fonts;
+  const weights = [500, 600, 700] as const;
+  const files = await Promise.all(weights.map(fetchFontWeight));
+  return weights.flatMap((weight, i) => {
+    const data = files[i];
+    return data ? [{ name: "Montserrat", data, weight, style: "normal" as const }] : [];
+  });
 }
 
+/* Image de partage (réseaux sociaux, messageries) : logo, sur-titre bleu, titre */
 export function ogImage({
   eyebrow,
   title,
-  accent = "#60a5fa",
-  accent2 = "#a78bfa",
 }: {
   eyebrow: string;
   title: string;
-  accent?: string;
-  accent2?: string;
 }): ReactElement {
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "80px",
-        background: "#080808",
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          top: -220,
-          right: -180,
-          width: 640,
-          height: 640,
-          borderRadius: 320,
-          background: `radial-gradient(circle, ${accent}30 0%, rgba(0,0,0,0) 70%)`,
-          display: "flex",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -260,
-          left: -180,
-          width: 600,
-          height: 600,
-          borderRadius: 300,
-          background: `radial-gradient(circle, ${accent2}22 0%, rgba(0,0,0,0) 70%)`,
-          display: "flex",
-        }}
-      />
-
-      <div style={{ display: "flex", alignItems: "center" }}>
-        <span
-          style={{
-            fontSize: 30,
-            fontWeight: 700,
-            backgroundImage: `linear-gradient(135deg, ${accent} 0%, ${accent2} 100%)`,
-            backgroundClip: "text",
-            color: "transparent",
-          }}
-        >
-          AK Agency
-        </span>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 28, maxWidth: 980 }}>
-        <div
-          style={{
-            display: "flex",
-            alignSelf: "flex-start",
-            padding: "8px 22px",
-            borderRadius: 999,
-            border: `1px solid ${accent}55`,
-            background: `${accent}14`,
-            color: accent,
-            fontSize: 22,
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: 2,
-          }}
-        >
-          {eyebrow}
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#fff", color: INK, fontFamily: "Montserrat" }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "70px 80px 0" }}>
+        <div style={{ display: "flex", alignItems: "flex-end" }}>
+          <svg width={96} height={51.6} viewBox={`0 0 ${AK_PATHS.width} ${AK_PATHS.height}`}>
+            <path fill={BLUE} fillRule="evenodd" d={AK_PATHS.A} />
+            <path fill={INK} d={AK_PATHS.K} />
+          </svg>
+          <div style={{ display: "flex", marginLeft: 16, marginBottom: -10, fontSize: 46, fontWeight: 600, lineHeight: 1 }}>agency</div>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: title.length > 34 ? 54 : 68,
-            fontWeight: 700,
-            color: "#f8fafc",
-            lineHeight: 1.15,
-            WebkitBoxOrient: "vertical",
-            WebkitLineClamp: 3,
-            overflow: "hidden",
-          }}
-        >
-          {title}
+
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 1000 }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 24, fontWeight: 700, letterSpacing: 4.8, color: BLUE }}>
+            <div style={{ width: 46, height: 4, borderRadius: 4, background: BLUE, marginRight: 18 }} />
+            {eyebrow.toUpperCase()}
+          </div>
+          <div style={{ display: "flex", marginTop: 26, fontSize: title.length > 30 ? 64 : 78, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2.4 }}>
+            {title}
+          </div>
+        </div>
+
+        <div style={{ display: "flex", padding: "26px 0 32px", borderTop: "2px solid rgba(13, 15, 20, 0.1)", fontSize: 22, fontWeight: 500, color: MUTED }}>
+          Site vitrine · Boutique en ligne · Référencement Google
         </div>
       </div>
-
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", fontSize: 22, color: "#64748b" }}>akagency.fr</div>
-        <div
-          style={{
-            display: "flex",
-            width: 180,
-            height: 6,
-            borderRadius: 999,
-            background: `linear-gradient(90deg, ${accent} 0%, ${accent2} 100%)`,
-          }}
-        />
-      </div>
+      <div style={{ display: "flex", height: 16, background: BLUE }} />
     </div>
   );
 }

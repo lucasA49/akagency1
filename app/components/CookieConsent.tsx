@@ -56,54 +56,48 @@ export default function CookieConsent() {
   const visible = reopened || consent === null;
 
   if (pathname.startsWith("/admin")) return null;
-  if (!visible) return <ManageCookiesLink />;
+  if (!visible) return null;
 
   return (
-    <>
-      <div
-        className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-[200] glass rounded-2xl p-5 shadow-2xl"
-        style={{ background: "var(--surface)" }}
-        role="dialog"
-        aria-label="Consentement cookies"
-      >
-        <p className="text-sm text-slate-300 leading-relaxed mb-4">
-          On utilise un identifiant anonyme pour mesurer le nombre de visiteurs uniques du site (statistiques internes uniquement — pas de publicité, pas de partage avec des tiers). Vous pouvez refuser sans que cela affecte votre navigation.
-        </p>
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setConsent("refused");
-              setReopened(false);
-            }}
-            className="flex-1 text-sm font-semibold glass text-slate-300 hover:text-slate-100 px-4 py-2.5 rounded-xl transition-colors duration-200 cursor-pointer"
-          >
-            Refuser
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setConsent("accepted");
-              setReopened(false);
-            }}
-            className="flex-1 text-sm font-semibold bg-gradient-to-r from-blue-500 to-violet-500 text-white px-4 py-2.5 rounded-xl hover:opacity-85 transition-opacity duration-200 cursor-pointer"
-          >
-            Accepter
-          </button>
-        </div>
+    <div className="cookie-banner theme-white" role="dialog" aria-label="Consentement cookies">
+      <p className="text-[13px] leading-snug sm:text-sm sm:leading-relaxed muted mb-3.5 sm:mb-4">
+        On utilise un identifiant anonyme pour mesurer le nombre de visiteurs uniques du site (statistiques internes uniquement — pas de publicité, pas de partage avec des tiers). Vous pouvez refuser sans que cela affecte votre navigation.
+      </p>
+      <div className="flex gap-2.5">
+        <button
+          type="button"
+          onClick={() => {
+            setConsent("refused");
+            setReopened(false);
+          }}
+          className="btn btn-line btn-sm flex-1"
+        >
+          Refuser
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setConsent("accepted");
+            setReopened(false);
+          }}
+          className="btn btn-ink btn-sm flex-1"
+        >
+          Accepter
+        </button>
       </div>
-    </>
+    </div>
   );
 }
 
-function ManageCookiesLink() {
+/** Rouvre le bandeau de consentement (lien « Gérer les cookies » du pied de page). */
+export function CookieSettingsButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => window.dispatchEvent(new CustomEvent("ak-open-consent"))}
-      className="fixed bottom-3 left-3 z-[200] text-[11px] text-slate-600 hover:text-slate-400 underline underline-offset-2 transition-colors duration-200 cursor-pointer"
+      onClick={() => window.dispatchEvent(new CustomEvent(REOPEN_EVENT))}
+      className={className}
     >
-      Cookies
+      Gérer les cookies
     </button>
   );
 }

@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
   // geoip-lite reads its data files relative to __dirname at runtime;
   // without this it gets bundled/traced and the paths break.
   serverExternalPackages: ["geoip-lite"],
+  // Anciennes pages de prestations retirées : on garde le référencement en redirigeant.
+  async redirects() {
+    return [
+      { source: "/notre-expertise/web-design", destination: "/notre-expertise", permanent: true },
+      { source: "/notre-expertise/developpement-web", destination: "/notre-expertise", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

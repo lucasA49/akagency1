@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={pending}
-            className="mt-2 w-full bg-gradient-to-r from-blue-500 to-violet-500 text-white font-semibold px-6 py-3 rounded-xl text-sm hover:opacity-85 transition-opacity duration-200 disabled:opacity-50 cursor-pointer"
+            className="mt-2 w-full btn-primary font-semibold px-6 py-3 rounded-xl text-sm disabled:opacity-50 cursor-pointer"
           >
             {pending ? "Connexion..." : "Se connecter"}
           </button>
