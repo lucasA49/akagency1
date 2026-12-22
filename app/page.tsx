@@ -141,10 +141,19 @@ export default function Home() {
             </div>
             </div>
           </div>
+
+          {/* Sur grand écran, le hero remplit l'écran : rien ne dit que la page continue.
+              Invitation à descendre (doublon de « Voir les offres », donc cachée aux lecteurs d'écran). */}
+          <div className="hero-cue wrap" aria-hidden="true">
+            <a href="#engagements" tabIndex={-1} className="hero-cue-link hero-fade" style={d(1000)}>
+              <span className="hero-cue-btn"><Arrow className="hero-cue-arrow" /></span>
+              Découvrir
+            </a>
+          </div>
         </section>
 
         {/* ══ Engagements ══ */}
-        <section className="theme-light border-b hairline" aria-label="Nos engagements">
+        <section id="engagements" className="theme-light border-b hairline" aria-label="Nos engagements">
           <ul className="wrap engagements">
             {ENGAGEMENTS.map((e, i) => (
               <li key={e.title} className="engagement" data-reveal style={d(i * 80)}>
@@ -157,6 +166,15 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        {/* ══ Bandeau des offres : il glisse à mesure qu'on descend (décoratif, doublon des cartes) ══ */}
+        <div className="ticker theme-light" aria-hidden="true">
+          <div className="ticker-track">
+            {Array.from({ length: 6 }, (_, k) =>
+              OFFERS.map((o) => <span key={`${k}-${o.slug}`} className="ticker-item">{o.title}</span>),
+            )}
+          </div>
+        </div>
 
         {/* ══ Offres ══ */}
         <section id="offres" className="theme-light py-20 md:py-32">
