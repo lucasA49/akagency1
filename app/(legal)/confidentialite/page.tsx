@@ -4,7 +4,7 @@ import { COMPANY } from "@/lib/company";
 import LegalPage, { Field } from "../LegalPage";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — AK Agency",
+  title: "Politique de confidentialité",
   robots: { index: false, follow: true },
 };
 

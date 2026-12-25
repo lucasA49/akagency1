@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
 import { Arrow, Roll } from "@/app/components/ui";
+import { OFFERS_PATH } from "@/lib/offers";
 
 export const metadata: Metadata = {
-  title: "Page introuvable — AK Agency",
+  title: "Page introuvable",
 };
 
 export default function NotFound() {
@@ -28,7 +29,7 @@ export default function NotFound() {
               <Roll>Retour à l&apos;accueil</Roll>
               <Arrow />
             </Link>
-            <Link href="/notre-expertise" className="btn btn-line">
+            <Link href={OFFERS_PATH} className="btn btn-line">
               <Roll>Voir les offres</Roll>
             </Link>
           </div>

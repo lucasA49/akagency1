@@ -10,11 +10,32 @@ export const COMPANY = {
   name: "AK Agency",
   email: CONTACT_EMAIL,
 
-  /* Ville où vous êtes installé, ex. "Angers". Affichée dans le hero,
-     le titre Google et le pied de page. */
-  city: "",
-  /* Zone d'intervention, ex. "Angers et tout le Maine-et-Loire". */
-  area: "",
+  /* Ville où vous êtes installé. Affichée dans le hero, les titres Google,
+     le titre de chaque offre et le pied de page. */
+  city: "Cholet",
+  /* Zone d'intervention, en quelques mots (« les entreprises de … », « à … »). */
+  area: "Cholet et alentours",
+  /* Communes citées dans la section « Votre agence web à Cholet » de l'accueil
+     et déclarées à Google comme zone desservie. N'y laissez que celles où vous
+     travaillez vraiment : une longue liste n'aide pas le référencement. */
+  towns: [
+    "Cholet",
+    "Saint-Léger-sous-Cholet",
+    "La Séguinière",
+    "Le May-sur-Èvre",
+    "Trémentines",
+    "La Tessoualle",
+    "Maulévrier",
+    "Mortagne-sur-Sèvre",
+    "Sèvremoine",
+    "Beaupréau-en-Mauges",
+    "Chemillé-en-Anjou",
+    "Mauléon",
+    "Les Herbiers",
+  ],
+  /* Adresses de vos profils publics : fiche Google (Google Business Profile),
+     LinkedIn, Facebook… Elles aident Google à relier ces profils au site. */
+  profiles: [] as string[],
   /* Téléphone au format affiché, ex. "06 12 34 56 78". */
   phone: "",
 
@@ -36,8 +57,11 @@ export const COMPANY = {
   },
 };
 
-/** "Agence web à Angers" si la ville est renseignée, sinon "Agence web locale". */
-export const AGENCY_LABEL = COMPANY.city ? `Agence web à ${COMPANY.city}` : "Agence web locale";
+/** " à Cholet" si la ville est renseignée, sinon rien : pour les titres et descriptions. */
+export const IN_CITY = COMPANY.city ? ` à ${COMPANY.city}` : "";
+
+/** "Agence web à Cholet" si la ville est renseignée, sinon "Agence web locale". */
+export const AGENCY_LABEL = COMPANY.city ? `Agence web${IN_CITY}` : "Agence web locale";
 
 /** Lien tel: utilisable dans un href, ex. "tel:+33612345678". */
 export function phoneHref(phone: string): string {

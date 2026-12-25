@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import Motion from "@/app/components/Motion";
 import { SITE_URL } from "@/lib/constants";
-import { AGENCY_LABEL, COMPANY } from "@/lib/company";
+import { COMPANY } from "@/lib/company";
+import { HOME_DESCRIPTION, HOME_TITLE, OPEN_GRAPH } from "@/lib/seo";
 import "./globals.css";
 
 /* La typo de la marque AK Agency (logo, affiches) : Montserrat, toutes graisses */
@@ -13,8 +14,11 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `AK Agency — Création de sites internet${COMPANY.city ? ` à ${COMPANY.city}` : ""}`,
-  description: `${AGENCY_LABEL} : site vitrine, boutique en ligne et référencement Google. Devis gratuit sous 24h.`,
+  /* Chaque page donne son titre (cf. lib/seo.ts), complété par « | AK Agency » */
+  title: { default: HOME_TITLE, template: `%s | ${COMPANY.name}` },
+  description: HOME_DESCRIPTION,
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

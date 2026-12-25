@@ -16,12 +16,20 @@ npm run build && npm start   # version de production
 
 | Variable | Rôle |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Adresse publique du site (sitemap, liens de partage) |
+| `NEXT_PUBLIC_SITE_URL` | Adresse publique du site : adresses canoniques, sitemap, données pour Google, liens de partage. En production, ce doit être le vrai domaine (ex. `https://akagency.fr`), sinon Google reçoit de mauvaises adresses |
 | `CONTACT_EMAIL` | Adresse qui reçoit les demandes du formulaire de contact |
 | `RESEND_API_KEY` | Clé [Resend](https://resend.com) pour envoyer ces demandes par email |
 
 ## Où modifier le contenu
 
-- `lib/company.ts` : nom, ville, téléphone, mentions légales
+- `lib/company.ts` : nom, ville, communes de la zone d'intervention, téléphone, profils (fiche Google…), mentions légales
 - `lib/offers.ts` : les trois offres
 - `app/page.tsx` : la page d'accueil
+- `lib/seo.ts` : titres et descriptions Google, données structurées (schema.org)
+
+## Référencement
+
+- Chaque offre a une adresse faite des mots que les clients cherchent : `/creation-site-vitrine`, `/creation-site-e-commerce`, `/referencement-naturel`, et `/offres` pour la liste.
+- Si une adresse change, ajoute une redirection de l'ancienne vers la nouvelle dans `next.config.ts` (`permanent: true`) : Google transfère alors le référencement de l'ancienne page. Les anciennes adresses `/notre-expertise/...` y sont déjà redirigées.
+- Le sitemap (`app/sitemap.ts`) liste les pages à indexer. Les pages légales sont en `noindex` et n'y figurent pas.
+- Pour vérifier une page : [test des résultats enrichis](https://search.google.com/test/rich-results) de Google.

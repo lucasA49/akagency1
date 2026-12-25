@@ -4,7 +4,7 @@ import { COMPANY } from "@/lib/company";
 import LegalPage, { Field } from "../LegalPage";
 
 export const metadata: Metadata = {
-  title: "Mentions légales — AK Agency",
+  title: "Mentions légales",
   robots: { index: false, follow: true },
 };
 

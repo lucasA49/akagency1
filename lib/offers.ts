@@ -1,7 +1,10 @@
 export type Offer = {
+  /* Adresse de la page : des mots que les clients tapent sur Google, sans accents */
   slug: string;
   href: string;
   title: string;
+  /* La prestation, telle qu'on la cherche sur Google (titre de la page, données pour Google) */
+  service: string;
   forWho: string;
   summary: string;
   included: string[];
@@ -11,13 +14,19 @@ export type Offer = {
   price: string;
 };
 
+/* Page qui liste les offres */
+export const OFFERS_PATH = "/offres";
+
 /* Les trois offres du site. Tout le reste (design, développement, hébergement…)
-   est inclus dedans plutôt que vendu à part. */
+   est inclus dedans plutôt que vendu à part.
+   Changer un slug change l'adresse de la page : ajoutez alors une redirection
+   de l'ancienne adresse dans next.config.ts, pour garder son référencement. */
 export const OFFERS: Offer[] = [
   {
-    slug: "site-vitrine",
-    href: "/notre-expertise/site-vitrine",
+    slug: "creation-site-vitrine",
+    href: "/creation-site-vitrine",
     title: "Site vitrine",
+    service: "Création de site vitrine",
     forWho: "Artisans, indépendants, commerces, PME",
     summary:
       "Présentez votre activité, vos services et vos coordonnées. Vos clients vous trouvent et vous contactent.",
@@ -32,9 +41,10 @@ export const OFFERS: Offer[] = [
     price: "",
   },
   {
-    slug: "site-ecommerce",
-    href: "/notre-expertise/site-ecommerce",
+    slug: "creation-site-e-commerce",
+    href: "/creation-site-e-commerce",
     title: "Boutique en ligne",
+    service: "Création de site e-commerce",
     forWho: "Commerçants et marques qui veulent vendre en ligne",
     summary:
       "Vendez vos produits sur internet avec un paiement sécurisé et une gestion simple des commandes.",
@@ -49,9 +59,10 @@ export const OFFERS: Offer[] = [
     price: "",
   },
   {
-    slug: "seo",
-    href: "/notre-expertise/seo",
+    slug: "referencement-naturel",
+    href: "/referencement-naturel",
     title: "Référencement Google",
+    service: "Référencement naturel (SEO)",
     forWho: "Entreprises qui ont déjà un site mais peu de visites",
     summary:
       "Apparaissez quand vos clients cherchent vos services sur Google, sans payer chaque clic.",
@@ -66,3 +77,10 @@ export const OFFERS: Offer[] = [
     price: "",
   },
 ];
+
+/** L'offre d'une page, par son adresse (erreur au build si elle n'existe plus) */
+export function getOffer(slug: string): Offer {
+  const offer = OFFERS.find((o) => o.slug === slug);
+  if (!offer) throw new Error(`Offre inconnue : ${slug}`);
+  return offer;
+}

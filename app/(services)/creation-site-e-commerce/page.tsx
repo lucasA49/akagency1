@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import OfferPage from "@/app/components/OfferPage";
-import { OFFERS } from "@/lib/offers";
+import { IN_CITY } from "@/lib/company";
+import { getOffer } from "@/lib/offers";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Boutique en ligne — AK Agency",
-  description: "Création de boutique en ligne : catalogue, paiement sécurisé, gestion des commandes et formation pour tout gérer vous-même.",
-};
+const offer = getOffer("creation-site-e-commerce");
+
+export const metadata: Metadata = pageMetadata({
+  title: `${offer.service}${IN_CITY}`,
+  description: `Création de boutique en ligne${IN_CITY} : catalogue, paiement sécurisé, gestion des commandes et des stocks, et formation pour tout gérer vous-même.`,
+  path: offer.href,
+});
 
 export default function Page() {
   return (
     <OfferPage
-      offer={OFFERS[1]}
+      offer={offer}
       intro="Vendez vos produits sur internet avec une boutique simple à utiliser pour vos clients, et simple à gérer pour vous."
       ctaLabel="Demander un devis"
       details={[

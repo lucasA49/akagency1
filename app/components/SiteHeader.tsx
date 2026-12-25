@@ -1,8 +1,9 @@
 import SiteHeaderClient from "@/app/components/SiteHeaderClient";
 import { COMPANY, phoneHref } from "@/lib/company";
+import { OFFERS_PATH } from "@/lib/offers";
 
 const NAV = [
-  { label: "Offres", href: "/notre-expertise" },
+  { label: "Offres", href: OFFERS_PATH },
   { label: "Méthode", href: "/#methode" },
   { label: "Questions", href: "/#faq" },
 ];

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "@/app/components/Link";
+import JsonLd from "@/app/components/JsonLd";
 import ContactForm from "@/app/components/ContactForm";
 import SiteHeader from "@/app/components/SiteHeader";
 import SiteFooter from "@/app/components/SiteFooter";
@@ -10,7 +12,9 @@ import {
 } from "@/app/components/ui";
 import { OFFERS } from "@/lib/offers";
 import { AGENCY_LABEL, COMPANY, phoneHref } from "@/lib/company";
-import { SITE_URL } from "@/lib/constants";
+import { HOME_DESCRIPTION, HOME_TITLE, businessJsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
 
 const CONTACT_EMAIL = COMPANY.email;
 
@@ -24,9 +28,9 @@ const ENGAGEMENTS = [
 
 /* Une icône par offre, comme sur les visuels de la marque */
 const OFFER_ICONS: Record<string, typeof IconMonitor> = {
-  "site-vitrine": IconMonitor,
-  "site-ecommerce": IconBag,
-  seo: IconChart,
+  "creation-site-vitrine": IconMonitor,
+  "creation-site-e-commerce": IconBag,
+  "referencement-naturel": IconChart,
 };
 
 const STEPS = [
@@ -75,26 +79,6 @@ const FAQ = [
   },
 ];
 
-/* Fiche d'entreprise lisible par Google (n'affiche rien sur la page) */
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: COMPANY.name,
-  url: SITE_URL,
-  email: COMPANY.email,
-  image: `${SITE_URL}/opengraph-image`,
-  description: "Création de sites vitrines, boutiques en ligne et référencement Google.",
-  ...(COMPANY.phone && { telephone: COMPANY.phone }),
-  ...(COMPANY.city && {
-    address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: "FR" },
-    areaServed: COMPANY.area || COMPANY.city,
-  }),
-  makesOffer: OFFERS.map((o) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: o.title, description: o.summary },
-  })),
-};
-
 export default function Home() {
   const where = COMPANY.area || COMPANY.city;
 
@@ -103,31 +87,30 @@ export default function Home() {
       <SiteHeader overlay />
 
       <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
-        />
+        {/* Fiche d'entreprise lisible par Google (n'affiche rien) */}
+        <JsonLd data={businessJsonLd()} />
         {/* ══ Hero ══ */}
         <section className="hero theme-white">
           <HeroScene />
           <div className="wrap relative z-[1] pt-5 pb-10 md:pb-14 lg:pt-[calc(var(--header-h)+1.5rem)] lg:pb-10">
             <div className="hero-text">
-            <p className="hero-fade eyebrow mb-6 md:mb-8" style={d(0)}>
-              <span>
-                {AGENCY_LABEL}
-                <span className="hidden sm:inline lg:hidden xl:inline">&nbsp;· Devis gratuit sous 24h</span>
+            {/* Le titre principal commence par « Agence web à Cholet » : c'est ce que Google
+                lit en premier pour comprendre de quoi parle la page */}
+            <h1>
+              <span className="hero-fade eyebrow mb-6 md:mb-8" style={d(0)}>
+                <span>{AGENCY_LABEL}{" "}</span>
               </span>
-            </p>
-            <h1 className="display-xl">
-              <span className="hero-line"><span style={d(60)}>Des sites</span></span>
-              <span className="hero-line"><span style={d(150)}>qui font venir</span></span>
-              <span className="hero-line"><span className="accent" style={d(240)}>des clients.</span></span>
+              <span className="display-xl block">
+                <span className="hero-line"><span style={d(60)}>Des sites</span></span>
+                <span className="hero-line"><span style={d(150)}>qui font venir</span></span>
+                <span className="hero-line"><span className="accent" style={d(240)}>des clients.</span></span>
+              </span>
             </h1>
 
             <div className="mt-8 md:mt-10 flex flex-col gap-7">
               <p className="hero-fade lead muted max-w-md" style={d(420)}>
                 Sites vitrines, boutiques en ligne et référencement Google pour les entreprises
-                {where ? ` de ${where}` : " de la région"}. Un seul interlocuteur, un devis clair.
+                {where ? ` de ${where}` : " de la région"}. Un seul interlocuteur, un devis gratuit sous 24h.
               </p>
               <div className="hero-fade grid gap-3 sm:flex sm:flex-wrap" style={d(520)}>
                 <a href="#contact" className="btn btn-accent">
@@ -264,6 +247,27 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* ══ Zone d'intervention : Cholet et les communes voisines (lib/company.ts) ══ */}
+        {COMPANY.city && (
+          <section id="zone" className="theme-white py-20 md:py-32">
+            <div className="wrap">
+              <SectionHead
+                label={where}
+                title={["Votre agence web", `à ${COMPANY.city}.`]}
+                intro={`Créateur de sites internet et développeur web, ${COMPANY.name} accompagne les artisans, commerçants, indépendants et PME du Choletais et des communes voisines. On se rencontre en personne, et vous gardez le même interlocuteur jusqu'à la mise en ligne.`}
+              />
+              {COMPANY.towns.length > 0 && (
+                <div className="border-t hairline pt-8 md:pt-10" data-reveal>
+                  <h3 className="label mb-5">Zone d&apos;intervention</h3>
+                  <ul className="towns">
+                    {COMPANY.towns.map((t) => <li key={t}>{t}</li>)}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* ══ Contact ══ */}
         <section id="contact" className="theme-dark py-20 md:py-32">

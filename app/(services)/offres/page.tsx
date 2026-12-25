@@ -1,13 +1,17 @@
 import Link from "@/app/components/Link";
 import type { Metadata } from "next";
-import { OFFERS } from "@/lib/offers";
+import { COMPANY } from "@/lib/company";
+import { OFFERS, OFFERS_PATH } from "@/lib/offers";
+import { pageMetadata } from "@/lib/seo";
 import { Arrow, ArrowUpRight, Lines, Roll, d } from "@/app/components/ui";
 
-export const metadata: Metadata = {
-  title: "Nos offres — AK Agency",
-  description:
-    "Site vitrine, boutique en ligne et référencement Google. Trois offres claires, design, hébergement et mise en ligne inclus.",
-};
+const where = COMPANY.area || COMPANY.city;
+
+export const metadata: Metadata = pageMetadata({
+  title: "Nos offres : site vitrine, e-commerce et SEO",
+  description: `Site vitrine, boutique en ligne ou référencement Google : trois offres claires pour les entreprises ${where ? `de ${where}` : "de la région"}. Design et hébergement inclus.`,
+  path: OFFERS_PATH,
+});
 
 export default function OffresPage() {
   return (

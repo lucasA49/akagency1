@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import OfferPage from "@/app/components/OfferPage";
-import { OFFERS } from "@/lib/offers";
+import { IN_CITY } from "@/lib/company";
+import { getOffer } from "@/lib/offers";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Référencement Google — AK Agency",
-  description: "Référencement naturel (SEO) pour apparaître sur Google quand vos clients vous cherchent : audit, mots-clés, corrections techniques, Google Business Profile et suivi mensuel.",
-};
+const offer = getOffer("referencement-naturel");
+
+export const metadata: Metadata = pageMetadata({
+  title: `${offer.service}${IN_CITY}`,
+  description: `Référencement naturel${IN_CITY} : audit SEO, mots-clés, corrections techniques et fiche Google Business Profile pour être trouvé sur Google par vos clients.`,
+  path: offer.href,
+});
 
 export default function Page() {
   return (
     <OfferPage
-      offer={OFFERS[2]}
+      offer={offer}
       intro="Vous avez déjà un site, mais personne ne le trouve ? On l'améliore pour qu'il apparaisse quand vos clients cherchent vos services sur Google, sans payer de publicité."
       ctaLabel="Demander un audit gratuit"
       details={[

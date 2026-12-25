@@ -1,7 +1,10 @@
 import Link from "@/app/components/Link";
+import JsonLd from "@/app/components/JsonLd";
 import Steps from "@/app/components/Steps";
 import { Arrow, ArrowUpRight, Check, Lines, Roll, d } from "@/app/components/ui";
-import { OFFERS, type Offer } from "@/lib/offers";
+import { COMPANY } from "@/lib/company";
+import { OFFERS, OFFERS_PATH, type Offer } from "@/lib/offers";
+import { serviceJsonLd } from "@/lib/seo";
 
 export type OfferPageContent = {
   offer: Offer;
@@ -15,18 +18,25 @@ export type OfferPageContent = {
 export default function OfferPage({ offer, intro, details, steps, ctaLabel }: OfferPageContent) {
   const index = OFFERS.findIndex((o) => o.slug === offer.slug);
   const others = OFFERS.filter((o) => o.slug !== offer.slug);
+  /* Le titre dit la prestation et la ville (« Site vitrine à Cholet »), ville en bleu.
+     Sans ville renseignée : le premier mot, puis le reste en bleu. */
   const titleWords = offer.title.split(" ");
-  const titleLines = [titleWords[0], titleWords.slice(1).join(" ")].filter(Boolean);
+  const titleLines: React.ReactNode[] = COMPANY.city
+    ? [offer.title, <span key="city" className="accent">à {COMPANY.city}</span>]
+    : [titleWords[0], <span key="rest" className="accent">{titleWords.slice(1).join(" ")}</span>];
 
   return (
     <>
+      {/* Prestation et fil d'Ariane, lisibles par Google */}
+      <JsonLd data={serviceJsonLd(offer)} />
+
       {/* ── En-tête ── */}
       <section className="theme-light pt-12 md:pt-20 pb-14 md:pb-20">
         <div className="wrap">
-          <Link href="/notre-expertise" className="label ulink-hover">← Toutes les offres</Link>
+          <Link href={OFFERS_PATH} className="label ulink-hover">← Toutes les offres</Link>
           <p className="eyebrow mt-12 md:mt-16 mb-5">Offre {String(index + 1).padStart(2, "0")}</p>
           <h1 className="display-l" data-reveal="lines">
-            <Lines lines={titleLines.map((t, i) => (i > 0 ? <span key={t} className="accent">{t}</span> : t))} />
+            <Lines lines={titleLines} />
           </h1>
           <div className="mt-8 md:mt-12 grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
             <p className="lead muted max-w-xl" data-reveal style={d(150)}>{intro}</p>

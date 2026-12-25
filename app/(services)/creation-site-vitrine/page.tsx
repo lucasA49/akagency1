@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import OfferPage from "@/app/components/OfferPage";
-import { OFFERS } from "@/lib/offers";
+import { IN_CITY } from "@/lib/company";
+import { getOffer } from "@/lib/offers";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Site vitrine — AK Agency",
-  description: "Création de site vitrine sur-mesure pour artisans, commerces et PME : design adapté au mobile, textes, référencement de base, hébergement inclus. En ligne en 3 à 4 semaines.",
-};
+const offer = getOffer("creation-site-vitrine");
+
+export const metadata: Metadata = pageMetadata({
+  title: `${offer.service}${IN_CITY}`,
+  description: `Création de site vitrine${IN_CITY} pour artisans, commerces et PME : design sur-mesure adapté au mobile, textes, référencement et hébergement inclus.`,
+  path: offer.href,
+});
 
 export default function Page() {
   return (
     <OfferPage
-      offer={OFFERS[0]}
+      offer={offer}
       intro="Un site qui présente clairement votre activité, rassure vos futurs clients et leur donne envie de vous contacter. Vous n'avez rien de technique à gérer."
       ctaLabel="Demander un devis"
       details={[
